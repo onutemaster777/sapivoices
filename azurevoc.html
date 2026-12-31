@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - Microsoft Azure Voices</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+		
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+		
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.vendor-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.vendor-header h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+		}
+
+		.voice-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.voice-card {
+			background-color: #ffffff;
+			border-radius: 12px;
+			border: 1px solid #e2e8f0;
+			padding: 1.5rem;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+			text-align: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+
+		.voice-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.voice-name {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: #1e293b;
+			margin: 1.5rem 0;
+		}
+
+		.download-btn {
+			display: inline-block;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			color: #1e293b;
+			font-size: 0.95rem;
+			font-weight: bold;
+			text-decoration: none;
+			text-align: center;
+			transition: background 0.2s, border-color 0.5s;
+		}
+
+		.download-btn:hover {
+			background: linear-gradient(to bottom, #f1f5f9, #94a3b8);
+			border-color: #64748b;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+		
+		.voiceThumb {
+			width: 128px;
+			height: 96px;
+		}
+		
+		.voiceThumbTool {
+			width: 128px;
+			height: 128px;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+
+		<main>
+			<div class="vendor-header">
+				<img src="assets/vendor/azure.png" width="250px">
+				<h1>Microsoft Azure Voices</h1>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Other Voices</h2>
+			<p>If you are looking for OneCore voices, the legacy Microsoft voices before Azure, try these out.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/cardboard.png">
+					<div class="voice-name">Microsoft Azure OneCore TTS Voices Expanded</div>
+					<p>An expansion pack to add more OneCore voices instead of downloading them each in the language settings on Windows 10/Windows 11, which is time consuming.</p>
+					<a href="https://drive.google.com/drive/folders/1_0KLuiQkSsGpZxa5LePr4YT5I7g4C6RW" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bg.png" >
+					<div class="voice-name">Microsoft Ivan (Bulgarian)</div>
+					<a href="https://drive.google.com/file/d/1F7Q_DDpfcwzebZi2IkGky6u9GoxDtVYh/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft Cortana (United States)</div>
+					<a href="https://drive.google.com/file/d/1VwuiyDADuijEHkwkJqRhnP7fm1BAlS_g/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft David (United States)</div>
+					<a href="https://drive.google.com/file/d/1lxpFw5_BX3CAaW2scZ_FoX6myVREo7Wq/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft Mark (United States)</div>
+					<a href="https://drive.google.com/file/d/1s_cLTogLNOvXIQM6SjTvKRCD8Q3739pK/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft Zira (United States)</div>
+					<a href="https://drive.google.com/file/d/1dTxwAIVTOI3lepDjtqEKpGH3KilEXyub/view?usp=drive_open" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">Microsoft Irina (Russian)</div>
+					<a href="https://drive.google.com/file/d/1gbaq2le6OLe-cKyRwoCvaXb-bLU0Sa74/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">Microsoft Pavel (Russian)</div>
+					<a href="https://drive.google.com/file/d/1UIS02vpk0VhKAwSSAyj3_4yF4h_DBP8a/view" class="download-btn">Download</a>
+				</div>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Required software</h2>
+			<p>NaturalSAPIVoiceAdapter is a SAPI5 voice adapter that is required for most voices to function. Azure voices like this will have to be translated through the voice adapter to hear its spoken text in real-time. Like all the rest of the voices, not all of them will work or throw an error if tested. Furthermore, it allows you enable Edge online voices, plus the Azure AI voice support if you have an active subscription key.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/wrench.png">
+					<div class="voice-name">NaturalSAPIVoiceAdapter</div>
+					<a href="https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases/download/v0.2.5/NaturalVoiceSAPIAdapter_v0.2.5_x86_x64.zip" class="download-btn">Download</a>
+				</div>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Voices</h2>
+			<p>Voices that came from the Cross+A website, not directly from Microsoft. Microsoft does not release the Azure voice versions for SAPI5, while the developer has to port the voices to be compatible with this software. Each language package comes with an installer.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/cardboard.png">
+					<div class="voice-name">Local Azure Voice Starter Pack</div>
+					<p>Inside this archive, it includes 23 Azure voices with baseline languages on the go.</p>
+					<a href="https://drive.google.com/file/d/1Kku_ZyC_kjwtFBNCEmCCyJ6C5SwMtTk2/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/af.png" >
+					<div class="voice-name">Afghanistan voices for Microsoft Azure</div>
+					<p><b>Includes:</b> GulNawaz, Latifa</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ps.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/za.png" >
+					<div class="voice-name">Afrikaans voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Adri, Willem</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_af.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/al.png" >
+					<div class="voice-name">Albanian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Anila, Ilir</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sq.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/et.png" >
+					<div class="voice-name">Ethiopian (Amharic) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ameha, Mekdes</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_am.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ae.png" >
+					<div class="voice-name">Arabic (United Arab Emirates) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Fatima, Hamdan</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_ae.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bh.png" >
+					<div class="voice-name">Arabic (Bahrain) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ali, Laila</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_bh.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/dz.png" >
+					<div class="voice-name">Arabic (Algeria) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Amina, Ismael</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_dz.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/eg.png" >
+					<div class="voice-name">Arabic (Egypt) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Salma, Shakir</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_eg.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/iq.png" >
+					<div class="voice-name">Arabic (Iraq) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Bassel, Rana</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_iq.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/jo.png" >
+					<div class="voice-name">Arabic (Jordan) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Sana, Taim</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_jo.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kw.png" >
+					<div class="voice-name">Arabic (Kuwait) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Fahed, Noura</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_kw.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/lb.png" >
+					<div class="voice-name">Arabic (Lebanon) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Layla, Rami</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_lb.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ly.png" >
+					<div class="voice-name">Arabic (Libya) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Iman, Omar</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_ly.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ma.png" >
+					<div class="voice-name">Arabic (Morocco) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Jamal, Mouna</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_ma.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/om.png" >
+					<div class="voice-name">Arabic (Oman) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Abdullah, Aysha</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_om.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/qa.png" >
+					<div class="voice-name">Arabic (Qatar) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Amal, Moaz</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_qa.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sa.png" >
+					<div class="voice-name">Arabic (Saudi Arabia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Hamed, Zariyah</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_sa.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sy.png" >
+					<div class="voice-name">Arabic (Syria) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Amany, Laith</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_sy.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tn.png" >
+					<div class="voice-name">Arabic (Tunisia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Hedi, Reem</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_tn.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ye.png" >
+					<div class="voice-name">Arabic (Yemen) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Maryam, Saleh</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ar_ye.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/am.png" >
+					<div class="voice-name">Armenian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Anahit, Hayk</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_hy.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/az.png" >
+					<div class="voice-name">Azerbaijani voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Babek, Banu</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_az.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/basque.png" >
+					<div class="voice-name">Basque voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ainhoa, Ander</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_eu.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bd.png" >
+					<div class="voice-name">Bengali (Bangladesh) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Nabanita, Pradeep</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_bn_bd.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Bengali (India) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Bashkar, Tanishaa</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_bn_in.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ba.png" >
+					<div class="voice-name">Bosnian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Goran, Vesna</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_bs.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bg.png" >
+					<div class="voice-name">Bulgarian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Borislav, Kalina</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_bg.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tw.png" >
+					<div class="voice-name">Taiwan voices for Microsoft Azure</div>
+					<p><b>Includes:</b> YunJhe</p>
+					<a href="https://www.cross-plus-a.com/msspeech/TTS_Azure_YunJhe_zh-TW.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hr.png" >
+					<div class="voice-name">Croatian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gabrijela, Srecko</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_hr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cz.png" >
+					<div class="voice-name">Czech voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Antonin, Vlasta</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_cs.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/dk.png" >
+					<div class="voice-name">Danish voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Christel, Hanne, Jeppe</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_da.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/be.png" >
+					<div class="voice-name">Belgian Dutch voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Arnaud, Dena</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_nl_be.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/nl.png" >
+					<div class="voice-name">Dutch voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Fenna, Janneke, Maarten</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_nl_nl.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/au.png" >
+					<div class="voice-name">English (Australia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Annette, Natasha, Poppy, William</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_au.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ca.png" >
+					<div class="voice-name">English (Canada) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Clara, Liam</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_ca.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">English (United Kingdom) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Jemma, Libby, Ryan, Sonia, Xandra</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_gb.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hk.png" >
+					<div class="voice-name">English (Hong Kong) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Sam, Yan</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_hk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ie.png" >
+					<div class="voice-name">English (Ireland) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Connor, Emily</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_ie.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">English (India) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Neerja, Prabhat, Preeti</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_in.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ke.png" >
+					<div class="voice-name">English (Kenya) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Asilia, Chilemba</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_ke.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ng.png" >
+					<div class="voice-name">English (Nigeria) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Abeo, Ezinne</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_ng.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/nz.png" >
+					<div class="voice-name">English (New Zealand) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Mitchell, Molly</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_nz.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ph.png" >
+					<div class="voice-name">English (Philippines) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> James, Rosa</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_ph.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sg.png" >
+					<div class="voice-name">English (Singapore) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Luna, Wayne</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_sg.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tz.png" >
+					<div class="voice-name">English (Tanzania) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Elimu, Imani</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_tz.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">English (United States) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Amber, Andrew (HD), Aria, Ava (HD), Christopher, Davis, Eric, Guy, Jane, Jenny, Michelle, Sara, Xenia</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_us.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/za.png" >
+					<div class="voice-name">English (South Africa) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Leah, Luke</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_en_za.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ee.png" >
+					<div class="voice-name">Estonian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Anu, Kert</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_et.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ph.png" >
+					<div class="voice-name">Filipino (Philippines) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Angelo, Blessica</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fil.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fi.png" >
+					<div class="voice-name">Finnish voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Harri, Selma</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fi.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/be.png" >
+					<div class="voice-name">Belgian French voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Charline, Gerard</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fr_be.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ca.png" >
+					<div class="voice-name">Canadian French voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Jean, Sylvie, Yvonne</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fr_ca.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ch.png" >
+					<div class="voice-name">Switzerland French voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ariane, Fabrice</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fr_ch.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fr.png" >
+					<div class="voice-name">French voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Denise, Henri, Jeanette, Remy (HD), Vivienne (HD)</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fr_fr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ie.png" >
+					<div class="voice-name">Gaelic voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Colm, Orla</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ga_ie.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/galician.png" >
+					<div class="voice-name">Galician voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Roi, Sabela</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_gl.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ge.png" >
+					<div class="voice-name">Georgian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Eka, Giorgi</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ka.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/at.png" >
+					<div class="voice-name">Austrian German voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ingrid, Jonas</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_de_at.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ch.png" >
+					<div class="voice-name">Switzerland German voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Jan, Leni</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_de_ch.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/de.png" >
+					<div class="voice-name">German voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Amala, Bernd, Conrad, Jutta, Katja</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_de_de.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gr.png" >
+					<div class="voice-name">Greek voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Athina, Nestoras</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_el.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Gujarati voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Dhwani, Niranjan</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_gu.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/il.png" >
+					<div class="voice-name">Hebrew voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Avri, Hila, Netta</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_he.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Hindi voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gaurav, Madhur, Swara, Zo</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_hi.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hu.png" >
+					<div class="voice-name">Hungarian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Noemi, Tamas</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_hu.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/is.png" >
+					<div class="voice-name">Icelandic voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gudrun, Gunnar</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_is.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/id.png" >
+					<div class="voice-name">Indonesian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ardi, Gadis</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_id.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/it.png" >
+					<div class="voice-name">Italian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Benigno, Diego, Elsa, Isabella, Rosetta</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_it.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/jp.png" >
+					<div class="voice-name">Japanese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Junko, Keita, Nanami</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ja.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/id.png" >
+					<div class="voice-name">Javanese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Dimas, Siti</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_jv.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kannada.png" >
+					<div class="voice-name">Kannada voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gagan, Sapna</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_kn.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kz.png" >
+					<div class="voice-name">Kazakhstan voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Aigul, Daulet</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_kk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kh.png" >
+					<div class="voice-name">Cambodia (Khmer) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Piseth, Sreymom</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_km.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ke.png" >
+					<div class="voice-name">Kiswahili (Kenya) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Rafiki, Zuri</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sw_ke.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tz.png" >
+					<div class="voice-name">Kiswahili (Tanzania) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Daudi, Rehema</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sw_tz.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kr.png" >
+					<div class="voice-name">Korean voices for Microsoft Azure</div>
+					<p><b>Includes:</b> InJoon, JiHyun, SoonBok, SunHi</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ko.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/la.png" >
+					<div class="voice-name">Lao voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Chanthavong, Keomany</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_lo.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/lv.png" >
+					<div class="voice-name">Latvian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Everita, Nils</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_lv.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/lt.png" >
+					<div class="voice-name">Lithuanian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Leonas, Ona</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_lt.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mk.png" >
+					<div class="voice-name">Macedonian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Aleksandar, Marija</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_mk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/my.png" >
+					<div class="voice-name">Malaysian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Osman, Yasmin</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ms.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Malayalam voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Midhun, Sobhana</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ml.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mt.png" >
+					<div class="voice-name">Maltese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Grace, Joseph</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_mt.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Marathi voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Aarohi, Manohar</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_mr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mn.png" >
+					<div class="voice-name">Mongolian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Bataa, Yesui</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_mn.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mm.png" >
+					<div class="voice-name">Myanmar voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Nilar, Thiha</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_my.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/np.png" >
+					<div class="voice-name">Nepali voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Hemkala, Sagar</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ne.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/no.png" >
+					<div class="voice-name">Norwegian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Finn, Jorunn, Pernille</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_nb.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Urdu (India) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gul, Salman</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ur_in.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pk.png" >
+					<div class="voice-name">Urdu (Pakistan) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Asad, Uzma</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ur_pk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ir.png" >
+					<div class="voice-name">Persian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Dilara, Farid</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_fa.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">Polish voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Agnieszka, Janina, Marek</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_pl.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/br.png" >
+					<div class="voice-name">Brazilian Portuguese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Antonio, Francisca</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_pt_br.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pt.png" >
+					<div class="voice-name">European Portuguese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Duarte, Filipa, Raquel</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_pt_pt.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ro.png" >
+					<div class="voice-name">Romanian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Alina, Emil</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ro.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">Russian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Andrian, Dariya, Dmitry, Svetlana</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ru.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/rs.png" >
+					<div class="voice-name">Serbian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Nicholas, Sophie</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/lk.png" >
+					<div class="voice-name">Sri Lanka (Sinhala) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Sameera, Thilini</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_si.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sk.png" >
+					<div class="voice-name">Slovakian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Lukas, Viktoria</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/si.png" >
+					<div class="voice-name">Slovenian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Petra, Rok</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_sl.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/so.png" >
+					<div class="voice-name">Somali voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Muuse, Ubax</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_so.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/catalan.png" >
+					<div class="voice-name">Catalan voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Enric, Joana</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ca.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ar.png" >
+					<div class="voice-name">Spanish (Argentina) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Elena, Tomas</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_ar.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bo.png" >
+					<div class="voice-name">Spanish (Bolivia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Marcelo, Sofia</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_bo.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cl.png" >
+					<div class="voice-name">Spanish (Chile) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Catalina, Lorenzo</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_cl.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/co.png" >
+					<div class="voice-name">Spanish (Colombia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Gonzalo, Salome</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_co.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cr.png" >
+					<div class="voice-name">Spanish (Costa Rica) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Juan, Maria</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_cr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cu.png" >
+					<div class="voice-name">Spanish (Cuba) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Belkys, Manuel</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_cu.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/do.png" >
+					<div class="voice-name">Spanish (Dominican Republic) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Emilio, Ramona</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_do.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ec.png" >
+					<div class="voice-name">Spanish (Ecuador) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Andrea, Luis</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_ec.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sv.png" >
+					<div class="voice-name">Spanish (El Salvador) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Lorena, Rodrigo</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_sv.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gq.png" >
+					<div class="voice-name">Spanish (Equatorial Guinea) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Javier, Teresa</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_gq.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gt.png" >
+					<div class="voice-name">Spanish (Guatemala) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Andres, Marta</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_gt.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hn.png" >
+					<div class="voice-name">Spanish (Honduras) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Carlos, Karla</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_hn.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mx.png" >
+					<div class="voice-name">Spanish (Mexico) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Dalia, Jorge, Nayeli</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_mx.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ni.png" >
+					<div class="voice-name">Spanish (Nicaragua) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Federico, Yolanda</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_ni.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pa.png" >
+					<div class="voice-name">Spanish (Panama) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Margarita, Roberto</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_pa.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/py.png" >
+					<div class="voice-name">Spanish (Paraguay) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Mario, Tania</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_py.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pe.png" >
+					<div class="voice-name">Spanish (Peru) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Alex, Camila</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_pe.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pr.png" >
+					<div class="voice-name">Spanish (Puerto Rico) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Karina, Victor</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_pr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/es.png" >
+					<div class="voice-name">Spanish (Spain) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Abril, Alvaro, Arnau, Elvira, Juana</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_es.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Spanish (United States) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Alonso, Paloma</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_us.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/uy.png" >
+					<div class="voice-name">Spanish (Uruguay) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Mateo, Valentina</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_uy.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ve.png" >
+					<div class="voice-name">Spanish (Venezuela) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Paola, Sebastian</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_es_ve.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/id.png" >
+					<div class="voice-name">Sundanese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Jajang, Tuti</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_su.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/se.png" >
+					<div class="voice-name">Swedish voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Juni, Mattias, Sofie</p>
+					<a href="https://drive.google.com/file/d/1vdA9_KrgZP9frQdZFA7eQK4yM2u1z1-b/view" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Tamil (India) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Pallavi, Valluvar</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ta_in.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/lk.png" >
+					<div class="voice-name">Tamil (Sri Lanka) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Kumar, Saranya</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ta_lk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/my.png" >
+					<div class="voice-name">Tamil (Malaysia) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Kani, Surya</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ta_my.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sg.png" >
+					<div class="voice-name">Tamil (Singapore) voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Anbu, Venba</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_ta_sg.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Telugu voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Chitra, Mohan, Shruti</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_te.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/th.png" >
+					<div class="voice-name">Thai voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Janya, Kanokwan, Niwat, Premwadee</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_th.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tr.png" >
+					<div class="voice-name">Turkish voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ahmet, Emel, Jale, Seda</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_tr.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ua.png" >
+					<div class="voice-name">Ukrainian voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Ostap, Polina</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_uk.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/uz.png" >
+					<div class="voice-name">Uzbekistan voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Madina, Sardor</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_uz.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/vn.png" >
+					<div class="voice-name">Vietnamese voices for Microsoft Azure</div>
+					<p><b>Includes:</b> HoaiMy, NamMinh</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_vi.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb-wls.png" >
+					<div class="voice-name">Welsh voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Aled, Nia</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_cy.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/za.png" >
+					<div class="voice-name">Zulu voices for Microsoft Azure</div>
+					<p><b>Includes:</b> Thando, Themba</p>
+					<a href="https://www.cross-plus-a.com/msspeech/ms_natural_voice_zu.zip" class="download-btn">Download</a>
+				</div>
+			</div>
+		</main>
+	</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

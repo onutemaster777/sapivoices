@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - What's New</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.card {
+			background: #ffffff;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			padding: 2rem;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+			max-width: 800px;
+		}
+
+		.card h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+			margin-bottom: 1rem;
+		}
+
+		.card p {
+			line-height: 1.6;
+			color: #475569;
+			margin-bottom: 1rem;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+	<main>
+		<div class="card">
+			<h1>What's New - Changelog</h1>
+			<p>According to the changelog, it is only updated from the legacy list, not the modern interface.</p>
+			<br>
+			<h2>January 1st, 2027</h2><br>
+			<b>Updated:</b><br>
+			<ul>
+			<li>Migrated to GitHub. All links have been replaced with secure, available links for faster download.</li>
+			</ul><br>
+			<h2>November 27th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Accent Messenger for SAPI5 (accent-messenger-sapi-0.4.0-setup.exe), Dolphin Orpheus for SAPI5 (OrpheusNativeSAPI_Setup_1.1.0.exe), DoubleTalk PC for SAPI5 (DoubleTalkPC_SAPI5_Setup.exe), Dr. Sbaitso for SAPI5 (SmoothTalker) (SmoothTalkerSAPI5_Setup.exe), Echo GPPC Textalker for SAPI5 (EchoGPPC_SAPI5_Setup.exe), Eloquence Klatt for SAPI5 (for Symbian devices) (NokiaKlattSAPI5-1.1.1-Setup.exe), FlexVoice 2 for SAPI5 (FlexVoice2SAPI_Setup_1.0.2.exe), Google text-to-speech voices for Android Ice Cream Sandwich for SAPI5 (googleIcsTts-sapi-0.9.0.exe), Macintalk for SAPI5 (macOS X Snow Leopard) (ClassicMacVoices_Setup_1.0.0.exe), Monologue 1.0 for SAPI5 (Kid Works 2) (Monologue1-SAPI5-Setup-1.0.0.exe), Monologue 97 for SAPI5 (Monologue97-SAPI5-Setup-1.4.1.exe), Newfon for SAPI5 (Russian TTS for SAPI5) (Setup-Newfon.SAPI-v2026.10.26-X86-x64.exe), NVDA voices to SAPI5 voice bridge (syntherceptor_2026.8.21.29.56d69062.exe), outSPOKEN for SAPI5 (Macintosh 128k and Macintosh Plus - early Macintalk voices) (OutspokenVoicesSAPI_Setup.exe), Panasonic CyberTalk for SAPI5 (CyberTalkSAPI_Setup.exe), Phonon TTS for SAPI5 (Phonon-SAPI-1.0.4.msi), Piper TTS for SAPI5 (ModernVoicesForWindows0.18.15.zip), PocketTTS for SAPI5 (with voice cloning support) (PocketTTS_SAPI5_Setup.exe), Prose 2000 for SAPI5 (Prose2000SAPI5_Setup_1.0.2.exe), Software Automatic Mouth for SAPI5 (SamVoiceSAPI5_Setup.exe), SSI-263 speech synthesizer chip for SAPI5 (ssi263-sapi-0.9.1-setup.exe), SVOX Pico TTS for SAPI5 (PicoSAPI5-1.0.0-setup.exe), Talk-It! for SAPI5 (SoftVoice) (SoftVoiceSAPI5_Setup_1.2.0.exe), The fork of NaturalVoiceSAPIAdapter - featuring local AI voices (VoiceGardenSAPIAdapter.msi), Votrax SC-01 speech synthesizer chip for SAPI5 (votraxsc01-1.1.0-setup.exe) on Other directory.</li>
+			</ul><br>
+			<h2>November 11th, 2026</h2><br>
+			<b>Updated:</b><br>
+			<ul>
+			<li>Swedish (ms_natural_voice_sv.zip) on Microsoft Azure/Swedish directory.</li>
+			</ul><br>
+			<h2>October 31st, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Brazilian Portuguese (ms_natural_voice_pt_br.zip) on Microsoft Azure/Portuguese directory.</li>
+			<li>SAPI4 API (spchapi.exe) on LH Voices directory.</li>
+			</ul><br>
+			<h2>October 28th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Thai (ms_natural_voice_th.zip) on Microsoft Azure/Thai directory.</li>
+			<li>Uzbekistan (ms_natural_voice_uz.zip) on Microsoft Azure/Uzbekistan directory.</li>
+			<li>Zulu (ms_natural_voice_zu.zip) on Microsoft Azure/Zulu directory.</li>
+			</ul><br>
+			<b>Updated:</b><br>
+			<ul>
+			<li>Telugu (ms_natural_voice_te.zip) on Microsoft Azure/Telugu directory.</li>
+			</ul><br>
+			<h2>October 25th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Kiswahili (Kenya) (ms_natural_voice_sw_ke.zip), Kiswahili (Tanzania) (ms_natural_voice_sw_tz.zip) on Microsoft Azure/Kiswahili directory.</li>
+			<li>Sundanese (ms_natural_voice_su.zip) on Microsoft Azure/Sundanese directory.</li>
+			<li>Tamil (India) (ms_natural_voice_ta_in.zip), Tamil (Malaysia) (ms_natural_voice_ta_my.zip), Tamil (Singapore) (ms_natural_voice_ta_sg.zip), Tamil (Sri Lanka) (ms_natural_voice_ta_lk.zip) on Microsoft Azure/Tamil directory.</li>
+			<li>The changelog.</li>
+			</ul><br>
+			<h2>October 24th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>IVONA 2 Justin (Ivona_Voice_1.6_Justin_22kHz.exe) on IVONA 2 Voices directory.</li>
+			<li>Afghanistan (ms_natural_voice_ps.zip) on Microsoft Azure/Afghanistan directory.</li>
+			<li>Albanian (ms_natural_voice_sq.zip) on Microsoft Azure/Albanian directory.</li>
+			<li>Marathi (ms_natural_voice_mr.zip) on Microsoft Azure/Marathi directory.</li>
+			<li>Myanmar (ms_natural_voice_my.zip) on Microsoft Azure/Myanmar directory.</li>
+			<li>Nepali (ms_natural_voice_ne.zip) on Microsoft Azure/Nepali directory.</li>
+			<li>Romanian (ms_natural_voice_ro.zip) on Microsoft Azure/Romanian directory.</li>
+			<li>Serbian (ms_natural_voice_sr.zip) on Microsoft Azure/Serbian directory.</li>
+			<li>Sinhala (ms_natural_voice_si.zip) on Microsoft Azure/Sinhala directory.</li>
+			<li>Slovakian (ms_natural_voice_sk.zip) on Microsoft Azure/Slovakian directory.</li>
+			<li>Somali (ms_natural_voice_so.zip) on Microsoft Azure/Somali directory.</li>
+			<li>Spanish (Uruguay) (ms_natural_voice_es_uy.zip) on Microsoft Azure/Spanish directory.</li>
+			<li>VW Francisco (Francisco - Mexican Spanish.zip) on Neospeech Voices directory.</li>
+			<li>Anna (RHVoice-voice-Russian-Anna-v4.1.2017.22-setup.exe) on RHvoice/Russian directory.</li>
+			</ul><br>
+			<b>Removed:</b><br>
+			<ul>
+			<li>Acapela Frontend Repack.rar on Acapela Voices directory.</li>
+			</ul><br>
+			<h2>October 19th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Amharic (ms_natural_voice_am.zip) on Microsoft Azure/Amharic directory.</li>
+			<li>Armenian (ms_natural_voice_hy.zip) on Microsoft Azure/Armenian directory.</li>
+			<li>Azerbaijani (ms_natural_voice_az.zip) on Microsoft Azure/Azerbaijani directory.</li>
+			<li>Bengali (Bangladesh) (ms_natural_voice_bn_bd.zip), Bengali (India) (ms_natural_voice_bn_in.zip) on Microsoft Azure/Bengali directory.</li>
+			<li>Bosnian (ms_natural_voice_bs.zip) on Microsoft Azure/Bosnian directory.</li>
+			<li>Filipino (ms_natural_voice_fil.zip) on Microsoft Azure/Filipino directory.</li>
+			<li>Galician (ms_natural_voice_gl.zip) on Microsoft Azure/Galician directory.</li>
+			<li>Georgian (ms_natural_voice_ka.zip) on Microsoft Azure/Georgian directory.</li>
+			<li>Greek (ms_natural_voice_el.zip) on Microsoft Azure/Greece directory.</li>
+			<li>Gujarati (ms_natural_voice_gu.zip) on Microsoft Azure/Gujarati directory.</li>
+			<li>Indonesian (ms_natural_voice_id.zip) on Microsoft Azure/Indonesian directory.</li>
+			<li>Javanese (ms_natural_voice_jv.zip) on Microsoft Azure/Javanese directory.</li>
+			<li>Kannada (ms_natural_voice_kn.zip) on Microsoft Azure/Kannada directory.</li>
+			<li>Kazakhstan (ms_natural_voice_kk.zip) on Microsoft Azure/Kazakhstan directory.</li>
+			<li>Khmer (ms_natural_voice_km.zip) on Microsoft Azure/Khmer directory.</li>
+			<li>Lao (ms_natural_voice_lo.zip) on Microsoft Azure/Lao directory.</li>
+			<li>Macedonian (ms_natural_voice_mk.zip) on Microsoft Azure/Macedonian directory.</li>
+			<li>Malay (ms_natural_voice_ms.zip) on Microsoft Azure/Malay directory.</li>
+			<li>Malayalam (ms_natural_voice_ml.zip) on Microsoft Azure/Malayalam directory.</li>
+			<li>Maltese (ms_natural_voice_mt.zip) on Microsoft Azure/Maltese directory.</li>
+			<li>Mongolian (ms_natural_voice_mn.zip) on Microsoft Azure/Mongolian directory.</li>
+			<li>Persian (ms_natural_voice_fa.zip) on Microsoft Azure/Persian directory.</li>
+			</ul><br>
+			<b>Updated:</b><br>
+			<ul>
+			<li>Hindi (ms_natural_voice_hi.zip) on Microsoft Azure/Hindi directory.</li>
+			</ul><br>
+			<h2>August 15th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Afrikaans (ms_natural_voice_af.zip) on Microsoft Azure/Afrikaans directory.</li>
+			<li>Arabic (United Arab Emirates) (ms_natural_voice_ar_ae.zip), Arabic (Bahrain) (ms_natural_voice_ar_bh.zip), Arabic (Algeria) (ms_natural_voice_ar_dz.zip), Arabic (Egypt) (ms_natural_voice_ar_eg.zip), Arabic (Iraq) (ms_natural_voice_ar_iq.zip), Arabic (Jordan) (ms_natural_voice_ar_jo.zip), Arabic (Kuwait) (ms_natural_voice_ar_kw.zip), Arabic (Lebanon) (ms_natural_voice_ar_lb.zip), Arabic (Libya) (ms_natural_voice_ar_ly.zip), Arabic (Morocco) (ms_natural_voice_ar_ma.zip), Arabic (Oman) (ms_natural_voice_ar_om.zip), Arabic (Qatar) (ms_natural_voice_ar_qa.zip), Arabic (Saudi Arabia) (ms_natural_voice_ar_sa.zip), Arabic (Syria) (ms_natural_voice_ar_sy.zip), Arabic (Tunisia) (ms_natural_voice_ar_tn.zip), Arabic (Yemen) (ms_natural_voice_ar_ye.zip) on Microsoft Azure/Arabic directory.</li>
+			<li>Basque (ms_natural_voice_eu.zip) on Microsoft Azure/Basque directory.</li>
+			<li>Chinese voices on Microsoft/Chinese directory, but later it was removed due to problems with the SAPI voice.</li>
+			<li>Czech (ms_natural_voice_cs.zip) on Microsoft Azure/Czech directory.</li>
+			<li>Danish (ms_natural_voice_da.zip) on Microsoft Azure/Danish directory.</li>
+			<li>Dutch (Belgium) (ms_natural_voice_nl_be.zip), Dutch (Netherlands) (ms_natural_voice_nl_nl.zip) on Microsoft Azure/Dutch directory.</li>
+			<li>Finnish (ms_natural_voice_fi.zip) on Microsoft Azure/Finnish directory.</li>
+			<li>French (Belgium) (ms_natural_voice_fr_be.zip), French (Canada) (ms_natural_voice_fr_ca.zip), French (Switzerland) (ms_natural_voice_fr_ch.zip), French (France) (ms_natural_voice_fr_fr.zip) on Microsoft Azure/French directory.</li>
+			<li>Gaelic (ms_natural_voice_ga_ie.zip) on Microsoft Azure/Gaelic directory.</li>
+			<li>Hebrew (ms_natural_voice_he.zip) on Microsoft Azure/Hebrew directory.</li>
+			<li>Hungarian (ms_natural_voice_hu.zip) on Microsoft Azure/Hungarian directory.</li>
+			<li>Icelandic (ms_natural_voice_is.zip) on Microsoft Azure/Icelandic directory.</li>
+			<li>Italian (ms_natural_voice_it.zip) on Microsoft Azure/Italian directory.</li>
+			<li>Japanese (ms_natural_voice_ja.zip) on Microsoft Azure/Japanese directory.</li>
+			<li>Korean (ms_natural_voice_ko.zip) on Microsoft Azure/Korean directory.</li>
+			<li>Urdu (India) (ms_natural_voice_ur_in.zip), Urdu (Pakistan) (ms_natural_voice_ur_pk.zip) on Microsoft Azure/Pakistan directory.</li>
+			<li>European Portuguese (ms_natural_voice_pt_pt.zip) on Microsoft Azure/Portuguese directory.</li>
+			<li>Telugu (ms_natural_voice_te.zip) on Microsoft Azure/Telugu directory.</li>
+			<li>Turkish (ms_natural_voice_tr.zip) on Microsoft Azure/Turkish directory.</li>
+			<li>Welsh (ms_natural_voice_cy.zip) on Microsoft Azure/Welsh directory.</li>
+			</ul><br>
+			<b>Updated:</b><br>
+			<ul>
+			<li>English (United States) (ms_natural_voice_en_us.zip) on Microsoft Azure/English directory.</li>
+			</ul><br>
+			<h2>August 13th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Roger from AcuVoice (AcuVoiceSetup.exe) on Other directory.</li>
+			<li>Microsoft Azure directory has been reworked (now included with Native voices from Cross+A website) into separate language directories.</li>
+			</ul><br>
+			<h2>April 10th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Dasha-Eng (RHVoice-voice-English-Dasha-Eng-v4.2.2017.22-setup.exe) on RHvoice/English directory.</li>
+			</ul><br>
+			<h2>April 2nd, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Henrique (RHVoice-voice-Brazilian-Portuguese-Henrique-v4.5.1024.23-setup.exe), Leticia-Plus (RHVoice-voice-Brazilian-Portuguese-Leticia-Plus-v4.0.1024.23-setup.exe) on RHvoice/Brazilian Portuguese directory.</li>
+			<li>Carlitos-Beta (RHVoice-voice-Spanish-Carlitos-Beta-v4.3.1041.23-setup.exe) on RHvoice/Spanish directory.</li>
+			</ul><br>
+			<h2>April 1st, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Mia (RHVoice-voice-Luxembourgish-Mia-v4.7.1026.23-setup.exe), Mil (RHVoice-voice-Luxembourgish-Mil-v4.7.1026.23-setup.exe) on RHvoice/Luxembourgish directory.</li>
+			</ul><br>
+			<h2>March 24th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Paul (RHVoice-voice-Romanian-Paul-v4.2.1001.23-setup.exe) on RHvoice/Romanian directory.</li>
+			</ul><br>
+			<h2>March 12th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Laprdus (Laprdus.zip) on Other directory.</li>
+			</ul><br>
+			<h2>March 3rd, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>WinTalker (Windows port of Macintalk) (WinTalkerSAPI5X86.exe) on Other directory.</li>
+			</ul><br>
+			<h2>February 21st, 2026</h2><br>
+			<ul>
+			<li>Removed some IVONA 2 OEM voices on IVONA 2 Voices/Speech2Go OEM voices directory, four of them will stay.</li>
+			</ul><br>
+			<h2>January 23rd, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>"David crying voice history" directory on Cepstral Voices/! Demo audios directory.</li>
+			</ul><br>
+			<h2>January 22nd, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>"! APKs" directory.</li>
+			<li>"! Demo audios" on Cepstral Voices directory.</li>
+			</ul><br>
+			<h2>January 19th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>Marija (RHVoice-voice-Croatian-Marija-v4.1.1014.22-setup.exe) on RHvoice/Croatian directory.</li>
+			</ul><br>
+			<h2>January 11th, 2026</h2><br>
+			<b>Added:</b><br>
+			<ul>
+			<li>"Retro and Lost Voices" on Cepstral Voices directory.</li>
+			</ul><br>
+			<h2>January 8th, 2026</h2><br>
+			<ul>
+			<li>Initial website launch.</li>
+			</ul><br>
+		</div>
+	</main>
+</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

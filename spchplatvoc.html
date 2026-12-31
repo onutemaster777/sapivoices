@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - Microsoft Speech Platform</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+		
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+		
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.vendor-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.vendor-header h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+		}
+
+		.voice-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.voice-card {
+			background-color: #ffffff;
+			border-radius: 12px;
+			border: 1px solid #e2e8f0;
+			padding: 1.5rem;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+			text-align: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+
+		.voice-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.voice-name {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: #1e293b;
+			margin: 1.5rem 0;
+		}
+
+		.download-btn {
+			display: inline-block;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			color: #1e293b;
+			font-size: 0.95rem;
+			font-weight: bold;
+			text-decoration: none;
+			text-align: center;
+			transition: background 0.2s, border-color 0.5s;
+		}
+
+		.download-btn:hover {
+			background: linear-gradient(to bottom, #f1f5f9, #94a3b8);
+			border-color: #64748b;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+		
+		.voiceThumb {
+			width: 128px;
+			height: 96px;
+		}
+		
+		.voiceThumbTool {
+			width: 128px;
+			height: 128px;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+
+		<main>
+			<div class="vendor-header">
+				<img src="assets/vendor/microsoft.png" width="250px">
+				<h1>Microsoft Speech Platform Voices</h1>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Required software</h2>
+			<p>Microsoft Speech Platform Runtime is required for most voices to function. Running on installers without this will throw an error that you don't have a runtime installed. However, the voices do not appear in the SAPI5 list, because they are fundamentally different technology, as they are exclusive for some third-party text-to-speech readers.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/wrench.png">
+					<div class="voice-name">Microsoft Speech Platform Runtime</div>
+					<a href="https://www.cross-plus-a.com/msspeech/SpeechPlatformRuntime.msi" class="download-btn">Download</a>
+				</div>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Voices</h2>
+			<p>Voices that came from the Microsoft website, low quality Helia not included to prevent conflicts.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/catalan.png" >
+					<div class="voice-name">Microsoft Herena (Catalan)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_ca-ES_Herena.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/dk.png" >
+					<div class="voice-name">Microsoft Helle (Danish)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_da-DK_Helle.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/de.png" >
+					<div class="voice-name">Microsoft Hedda (German)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_de-DE_Hedda.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/au.png" >
+					<div class="voice-name">Microsoft Hayley (Australian English)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-AU_Hayley.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ca.png" >
+					<div class="voice-name">Microsoft Heather (Canadian English)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-CA_Heather.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">Microsoft Hazel (United Kingdom)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-GB_Hazel.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">Microsoft Heera (Indian English)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-IN_Heera.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft Helen (United States)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-US_Helen.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Microsoft Zira Professional (United States)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_en-US_ZiraPro.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/es.png" >
+					<div class="voice-name">Microsoft Helena (Spanish)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_es-ES_Helena.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mx.png" >
+					<div class="voice-name">Microsoft Hilda (Mexican)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_es-MX_Hilda.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fi.png" >
+					<div class="voice-name">Microsoft Heidi (Finnish)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_fi-FI_Heidi.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ca.png" >
+					<div class="voice-name">Microsoft Harmonie (Canadian French)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_fr-CA_Harmonie.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fr.png" >
+					<div class="voice-name">Microsoft Hortense (French)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_fr-FR_Hortense.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/it.png" >
+					<div class="voice-name">Microsoft Lucia (Italian)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_it-IT_Lucia.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/jp.png" >
+					<div class="voice-name">Microsoft Haruka (Japanese)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_ja-JP_Haruka.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kr.png" >
+					<div class="voice-name">Microsoft Heami (Korean)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_ko-KR_Heami.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/no.png" >
+					<div class="voice-name">Microsoft Hulda (Norwegian)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_nb-NO_Hulda.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/nl.png" >
+					<div class="voice-name">Microsoft Hanna (Dutch)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_nl-NL_Hanna.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">Microsoft Paulina (Polish)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_pl-PL_Paulina.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/br.png" >
+					<div class="voice-name">Microsoft Heloisa (Brazilian Portuguese)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_pt-BR_Heloisa.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pt.png" >
+					<div class="voice-name">Microsoft Helia (European Portuguese)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_pt-PT_Helia16k.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">Microsoft Elena (Russian)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_ru-RU_Elena.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/se.png" >
+					<div class="voice-name">Microsoft Hedvig (Swedish)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_sv-SE_Hedvig.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cn.png" >
+					<div class="voice-name">Microsoft HuiHui (Mandarin)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_zh-CN_HuiHui.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hk.png" >
+					<div class="voice-name">Microsoft HunYee (Hong Kong)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_zh-HK_HunYee.msi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/tw.png" >
+					<div class="voice-name">Microsoft HanHan (Taiwan)</div>
+					<a href="https://www.cross-plus-a.com/msspeech/MSSpeech_TTS_zh-TW_HanHan.msi" class="download-btn">Download</a>
+				</div>
+			</div>
+		</main>
+	</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

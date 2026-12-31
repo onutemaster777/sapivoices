@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - Cepstral Voices</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+		
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+		
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.vendor-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.vendor-header h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+		}
+
+		.voice-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.voice-card {
+			background-color: #ffffff;
+			border-radius: 12px;
+			border: 1px solid #e2e8f0;
+			padding: 1.5rem;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+			text-align: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+
+		.voice-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.voice-name {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: #1e293b;
+			margin: 1.5rem 0;
+		}
+
+		.download-btn {
+			display: inline-block;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			color: #1e293b;
+			font-size: 0.95rem;
+			font-weight: bold;
+			text-decoration: none;
+			text-align: center;
+			transition: background 0.2s, border-color 0.5s;
+		}
+
+		.download-btn:hover {
+			background: linear-gradient(to bottom, #f1f5f9, #94a3b8);
+			border-color: #64748b;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+		
+		.voiceThumb {
+			width: 128px;
+			height: 96px;
+		}
+		
+		.voiceThumbTool {
+			width: 128px;
+			height: 128px;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+
+		<main>
+			<div class="vendor-header">
+				<img src="assets/vendor/cepstral.png" width="250px">
+				<h1>Cepstral Voices</h1>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Patches/Fixes</h2>
+			<p>A patch that removes the license warnings, allowing you to use an unlicensed voice as much as you want. Diane and Millie voices will work as well.<br>Before you do that, make sure if Cepstral License Server service is stopped, otherwise it won't let you replace a patched .dll file that is already using. Once it was replaced, start the Cepstral License Server service again to get the voices work properly.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/wrench.png">
+					<div class="voice-name">Cepstral Voice Engine Patch for Unlicensed Voices</div>
+					<a href="https://www.mediafire.com/file/edbxbjkg83zrhvn/!+Patch+for+unlicensed+voices.zip" class="download-btn">Download</a>
+				</div>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Official Voices</h2>
+			<p>Voices that came from the official Cepstral website. They are regular installers.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Allison (United States)</div>
+					<a href="https://drive.google.com/file/d/1DxthqtCSq6Z_HACca8k2dpqqb99X3gKj/view?usp=sharing" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Amy (United States)</div>
+					<a href="https://mega.nz/file/4jsg1DJK#g113Nn9O_ZTZPlwP9YftSlTVOBYto63jb8HsbOpYr6s" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Callie (United States)</div>
+					<a href="https://mega.nz/file/s6EkUKTa#Z8Nf9zRZGG38zrA3OFlQFiMjQhVZRozi9CgcE3EeLEE" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Damien (United States)</div>
+					<a href="https://mega.nz/file/Ev0VWSbA#rFxOqsdZh_5IFLtDhwTzCL61nZKY4-1jXFI5UWs_FKI" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">David (United States)</div>
+					<a href="https://mega.nz/file/9qM1zRAY#hQ5tpV8ZWA48QBJnqmibxSGEn6hg6FKd_WIbeej5cpk" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Dog (United States)</div>
+					<a href="https://mega.nz/file/N7cDQToQ#kE8MnLZK-9N1Hoyk29JZdg_Stitk8huaJ7KbgWAOhyM" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Duchess (United States)</div>
+					<a href="https://mega.nz/file/k7dSEJrR#gi2xvosDdyeUqnz6KJJrtYOwPSCkBK81OGyQjAewxjg" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">Duncan (United Kingdom)</div>
+					<a href="https://mega.nz/file/Uv900ZAY#gRqf66-fDCfLX0IRHzzlXXJZEFu2GNfccZj5UsQy-1I" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Emily (United States)</div>
+					<a href="https://mega.nz/file/4jMS3J4Y#EDhlOjx5z7bscdP318TpB0XYC86QkSNH6SdcA3chi_w" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fr.png" >
+					<div class="voice-name">Jean-Pierre (French)</div>
+					<a href="https://mega.nz/file/hyVQASxa#iRusaHJj8cwI_DXpkM00yzKrwzECY1FJDxQcZ4GMSHo" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/de.png" >
+					<div class="voice-name">Katrin (German)</div>
+					<a href="https://mega.nz/file/o39BETqB#DrLW7zvonqBMDXerCg1HEeZTIecBQ9iTCHYw5xg3FK4" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">Lawrence (United Kingdom)</div>
+					<a href="https://mega.nz/file/ljkX0SAT#qDabbOZMIsYjAMi64Ipiup9PyAHSh2bP9h_enS8ZZNQ" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Linda (United States)</div>
+					<a href="https://mega.nz/file/4mtllLiB#AypYGf-egqIwjQ98b2_UVvkmcCMwLnZX6GJBGMHQTDI" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mx.png" >
+					<div class="voice-name">Marta (Mexican Spanish)</div>
+					<a href="https://mega.nz/file/53FyDBQJ#WwadaVao3BJ_kF0sg5nigm1k50qU6UPicPCZ221z3q0" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/de.png" >
+					<div class="voice-name">Matthias (German)</div>
+					<a href="https://mega.nz/file/13d3UJST#fPGW43DWT9q58Pbjhy_lwWjuQIJH-c3iUKjto_wU0bY" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mx.png" >
+					<div class="voice-name">Miguel (Mexican Spanish)</div>
+					<a href="https://mega.nz/file/1qkSXYYD#iAckSXOut1EDgbbWKacNJ5V7LkTAyiL_IQfPfle1fd0" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Robin (United States)</div>
+					<a href="https://mega.nz/file/0j1QjDSJ#4c0voICLI7TTGFtZ5ZUqTEmWyGX_REOkQy1AXKAmu3U" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Shouty (United States)</div>
+					<a href="https://mega.nz/file/RvkRjKjC#qObP0-a5TQ2v-IyWMuKJae0A_of6VUn7SKca3NjDZ6U" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/it.png" >
+					<div class="voice-name">Vittoria (Italian)</div>
+					<a href="https://mega.nz/file/diV3kJgT#eD9UQU57ymiemS1thnhgrMzuV2200VlQZs2sIZjr93w" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Walter (United States)</div>
+					<a href="https://mega.nz/file/0302hC7L#GbGuZc2mlW-rjFl4TbQGmiF7OoS08VH8nknHj734Dok" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Whispery (United States)</div>
+					<a href="https://mega.nz/file/h6ligByZ#0Npi1RiFf7vtrMN1APpLg6yNqO2XY1HFLRTXcW04FR4" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">William (United States)</div>
+					<a href="https://mega.nz/file/8yNVBAwB#f0OgLsveJdCzfSmhYfpseJ3dR-C5dDn_3G_avleVkaU" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Diane (United States)</div>
+					<a href="https://mega.nz/file/ZqtglYwI#Yald3vZvBzrUQcm3SBX6huEQeIItCdf8o2114QhQ2gs" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">Millie (United Kingdom)</div>
+					<a href="https://mega.nz/file/NuEyCbKD#GADOMnJUzmVWNe-EZ9QdW7plhaRYZzX-YAnssxWosGY" class="download-btn">Download</a>
+				</div>
+			</div>
+			<br><br>
+			<div class="vendor-header">
+			<h2>High Quality/Telephone Voices</h2>
+			<p>Voices that came from the official Cepstral website, but you will need registry tweaks and manual moving the voice data to work.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mx.png">
+					<div class="voice-name">Alejandra (Mexican Spanish)</div>
+					<a href="https://www.mediafire.com/file/r281uyg6wx917ri/Cepstral_Alejandra_voice_with_reg_files.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png">
+					<div class="voice-name">Belle (HQ) (United States)</div>
+					<a href="https://www.mediafire.com/file/5xgvqtvf7ni22jp/Cepstral_Belle_voice_with_reg_files.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png">
+					<div class="voice-name">Charlie (HQ) (United States)</div>
+					<a href="https://www.mediafire.com/file/otriigm7mv819i9/Cepstral_Charlie_voice_with_reg_files.zip" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png">
+					<div class="voice-name">Dallas (HQ) (United States)</div>
+					<a href="https://www.mediafire.com/file/2057oyn2j8h3x9r/Cepstral_Dallas_voice_with_reg_files.zip" class="download-btn">Download</a>
+				</div>
+			</div>
+		</main>
+	</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - RHVoice Voices</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+		
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+		
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.vendor-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.vendor-header h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+		}
+
+		.voice-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.voice-card {
+			background-color: #ffffff;
+			border-radius: 12px;
+			border: 1px solid #e2e8f0;
+			padding: 1.5rem;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+			text-align: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+
+		.voice-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.voice-name {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: #1e293b;
+			margin: 1.5rem 0;
+		}
+
+		.download-btn {
+			display: inline-block;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			color: #1e293b;
+			font-size: 0.95rem;
+			font-weight: bold;
+			text-decoration: none;
+			text-align: center;
+			transition: background 0.2s, border-color 0.5s;
+		}
+
+		.download-btn:hover {
+			background: linear-gradient(to bottom, #f1f5f9, #94a3b8);
+			border-color: #64748b;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+		
+		.voiceThumb {
+			width: 128px;
+			height: 96px;
+		}
+		
+		.voiceThumbTool {
+			width: 128px;
+			height: 128px;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+
+		<main>
+			<div class="vendor-header">
+				<img src="assets/vendor/rhvoice.png" width="250px">
+				<h1>RHVoice Voices</h1>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Official Voices</h2>
+			<p>Voices that came from the RHVoice official website, including LouderPages and rhvoice.ru distributions. If the voice engine is not present, each voice package has its own voice engine, so you can install it with no problems.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/al.png" >
+					<div class="voice-name">RHVoice Hana (Albanian)</div>
+					<a href="https://rhvoice.org/download/RHVoice-voice-Albanian-Hana-v4.4.1021.18-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/br.png" >
+					<div class="voice-name">RHVoice Leticia-F123 (Brazilian Portuguese)</div>
+					<a href="https://rhvoice.org/download/RHVoice-Brazilian-Portuguese-voice-Leticia-F123-v4.6.1021.18-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hr.png" >
+					<div class="voice-name">RHVoice Karmela (Croatian)</div>
+					<a href="https://github.com/RHVoice/karmela-hrv/releases/download/4.5/RHVoice-voice-Croatian-Karmela-v4.5.1014.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/hr.png" >
+					<div class="voice-name">RHVoice Marija (Croatian)</div>
+					<a href="https://github.com/RHVoice/marija-hrv/releases/download/4.1/RHVoice-voice-Croatian-Marija-v4.1.1014.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cz.png" >
+					<div class="voice-name">RHVoice Radek (Czech)</div>
+					<a href="https://github.com/RHVoice/radek-cze/releases/download/4.7/RHVoice-voice-Czech-Radek-v4.7.1015.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/cz.png" >
+					<div class="voice-name">RHVoice Zdenek (Czech)</div>
+					<a href="https://github.com/RHVoice/zdenek-cze/releases/download/4.8/RHVoice-voice-Czech-Zdenek-v4.8.1015.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">RHVoice Alan (United Kingdom)</div>
+					<a href="https://github.com/RHVoice/alan-eng/releases/download/4.0/RHVoice-voice-English-Alan-v4.0.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Bdl (United States)</div>
+					<a href="https://github.com/RHVoice/bdl-eng/releases/download/4.1/RHVoice-voice-English-Bdl-v4.1.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Clb (United States)</div>
+					<a href="https://github.com/RHVoice/clb-eng/releases/download/4.0/RHVoice-voice-English-Clb-v4.0.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Dasha-Eng (United States)</div>
+					<a href="https://rhvoice.su/downloads/?voice=dasha-eng&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Evgeniy-Eng (United States)</div>
+					<a href="https://rhvoice.su/downloads/?voice=evgeniy-eng&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/in.png" >
+					<div class="voice-name">RHVoice Ksp (Indian English)</div>
+					<a href="https://github.com/RHVoice/ksp-eng/releases/download/4.5/RHVoice-voice-English-Ksp-v4.5.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Lyubov (United States)</div>
+					<a href="https://rhvoice.su/downloads/?voice=lyubov&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">RHVoice Slt (United States)</div>
+					<a href="https://github.com/RHVoice/slt-eng/releases/download/4.1/RHVoice-voice-English-Slt-v4.1.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/eo.png" >
+					<div class="voice-name">RHVoice Spomenka (Esperanto)</div>
+					<a href="https://github.com/RHVoice/spomenka-epo/releases/download/4.2/RHVoice-voice-Esperanto-Spomenka-v4.2.1003.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ge.png" >
+					<div class="voice-name">RHVoice Natia (Georgian)</div>
+					<a href="https://github.com/RHVoice/natia-kat/releases/download/4.0/RHVoice-voice-Georgian-Natia-v4.0.1016.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kg.png" >
+					<div class="voice-name">RHVoice Azamat (Kyrgyzstan)</div>
+					<a href="https://github.com/RHVoice/azamat-kir/releases/download/4.0/RHVoice-voice-Kyrgyz-Azamat-v4.0.1023.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kg.png" >
+					<div class="voice-name">RHVoice Nazgul (Kyrgyzstan)</div>
+					<a href="https://github.com/RHVoice/nazgul-kir/releases/download/4.0/RHVoice-voice-Kyrgyz-Nazgul-v4.0.1023.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mk.png" >
+					<div class="voice-name">RHVoice Kiko (Macedonian)</div>
+					<a href="https://rhvoice.org/download/RHVoice-voice-Macedonian-Kiko-v4.7.1026.19-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/mk.png" >
+					<div class="voice-name">RHVoice Suze (Macedonian)</div>
+					<a href="https://github.com/RHVoice/suze-mkd/releases/download/v4.2/RHVoice-voice-Macedonian-Suze-v4.2.1028.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/np.png" >
+					<div class="voice-name">RHVoice Dina (Nepali)</div>
+					<a href="https://rhvoice.org/download/RHVoice-voice-Nepali-Dina-v4.1.1005.20-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">RHVoice Alicja (Polish)</div>
+					<a href="https://github.com/RHVoice/alicja-pol/releases/download/v4.1/RHVoice-voice-Polish-Alicja-v4.1.1021.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">RHVoice Cezary (Polish)</div>
+					<a href="https://github.com/RHVoice/cezary-pol/releases/download/4.1/RHVoice-voice-Polish-Cezary-v4.1.1021.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">RHVoice Magda (Polish)</div>
+					<a href="https://github.com/RHVoice/magda-pol/releases/download/rev46/RHVoice-voice-Polish-Magda-v4.46.1021.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">RHVoice Michal (Polish)</div>
+					<a href="https://github.com/RHVoice/michal-pol/releases/download/4.2/RHVoice-voice-Polish-Michal-v4.2.1021.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pl.png" >
+					<div class="voice-name">RHVoice Natan (Polish)</div>
+					<a href="https://github.com/RHVoice/natan-pol/releases/download/4.12/RHVoice-voice-Polish-Natan-v4.12.1021.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ro.png" >
+					<div class="voice-name">RHVoice Paul (Romanian)</div>
+					<a href="https://github.com/RHVoice/paul-ron/releases/download/4.2/RHVoice-voice-Romanian-Paul-v4.2.1001.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/by.png" >
+					<div class="voice-name">RHVoice Alena (Belarusian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=alena&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/by.png" >
+					<div class="voice-name">RHVoice Dasha-Blr (Belarusian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=dasha-blr&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/by.png" >
+					<div class="voice-name">RHVoice Lyudmila-Blr (Belarusian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=lyudmila-blr&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/by.png" >
+					<div class="voice-name">RHVoice Michal-Blr (Belarusian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=michal-blr&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/by.png" >
+					<div class="voice-name">RHVoice Ryhor-Blr (Belarusian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=ryhor-blr&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Aleksandr (Russian)</div>
+					<a href="https://github.com/RHVoice/aleksandr-rus/releases/download/4.2/RHVoice-voice-Russian-Aleksandr-v4.2.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Aleksandr (HQ) (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=aleksandr-hq&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Anna (Russian)</div>
+					<a href="https://github.com/RHVoice/anna-rus/releases/download/4.1/RHVoice-voice-Russian-Anna-v4.1.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Arina (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=arina&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Artemiy (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=artemiy&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Dasha-Rus (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=dasha-rus&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Elena (Russian)</div>
+					<a href="https://github.com/RHVoice/elena-rus/releases/download/v4.3/RHVoice-voice-Russian-Elena-v4.3.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Evgeniy-Rus (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=evgeniy-rus&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Irina (Russian)</div>
+					<a href="https://github.com/RHVoice/irina-rus/releases/download/4.1/RHVoice-voice-Russian-Irina-v4.1.2017.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Lyudmila-Rus (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=lyudmila-rus&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Michal-Rus (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=michal-rus&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Mikhail (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=mikhail&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Pavel (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=pavel&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Seva (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=seva&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Tatiana (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=tatiana&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Timofey (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=timofey&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Umka (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=umka&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Victoria (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=victoria&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Vitaliy (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=vitaliy&type=sapi class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Vitaliy-ng (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=vitaliy-ng&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Vsevolod (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=vsevolod&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Yuriy (Russian)</div>
+					<a href="https://rhvoice.su/downloads/?voice=yuriy&type=sapi" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">RHVoice Talgat (Russian)</div>
+					<a href="https://github.com/RHVoice/talgat-tat/releases/download/4.0/RHVoice-voice-Tatar-Talgat-v4.0.1011.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/rs.png" >
+					<div class="voice-name">RHVoice Dragana (Serbian)</div>
+					<a href="https://github.com/RHVoice/dragana-srp/releases/download/4.9/RHVoice-voice-Serbian-Dragana-v4.9.1014.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/bw.png" >
+					<div class="voice-name">RHVoice Dimpho (Setswana)</div>
+					<a href="https://louderpages.org/dl/RHVoice-voice-Setswana-Dimpho-v4.3.1006.21-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sk.png" >
+					<div class="voice-name">RHVoice Jasietka (Slovakian)</div>
+					<a href="https://github.com/RHVoice/jasietka-slk/releases/download/4.0/RHVoice-voice-Slovak-Jasietka-v4.0.1015.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/sk.png" >
+					<div class="voice-name">RHVoice Ondro (Slovakian)</div>
+					<a href="https://github.com/RHVoice/ondro-slk/releases/download/4.6/RHVoice-voice-Slovak-Ondro-v4.6.1015.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/es.png" >
+					<div class="voice-name">RHVoice Mateo (Spanish)</div>
+					<a href="https://github.com/RHVoice/mateo-spa/releases/download/4.14/RHVoice-voice-Spanish-Mateo-v4.14.1044.23-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ua.png" >
+					<div class="voice-name">RHVoice Anatol (Ukrainian)</div>
+					<a href="https://github.com/RHVoice/anatol-ukr/releases/download/4.3/RHVoice-voice-Ukrainian-Anatol-v4.3.1030.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ua.png" >
+					<div class="voice-name">RHVoice Marianna (Ukrainian)</div>
+					<a href="https://github.com/RHVoice/marianna-ukr/releases/download/4.2/RHVoice-voice-Ukrainian-Marianna-v4.2.1030.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ua.png" >
+					<div class="voice-name">RHVoice Natalia (Ukrainian)</div>
+					<a href="https://github.com/RHVoice/natalia-ukr/releases/download/4.3/RHVoice-voice-Ukrainian-Natalia-v4.3.1030.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ua.png" >
+					<div class="voice-name">RHVoice Volodymyr (Ukrainian)</div>
+					<a href="https://github.com/RHVoice/volodymyr-ukr/releases/download/4.2/RHVoice-voice-Ukrainian-Volodymyr-v4.2.1030.22-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/uz.png" >
+					<div class="voice-name">RHVoice Dilnavoz (Uzbekistan)</div>
+					<a href="https://github.com/RHVoice/dilnavoz-uzb/releases/download/4.0/RHVoice-voice-Uzbek-Dilnavoz-v4.0.1010.24-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/uz.png" >
+					<div class="voice-name">RHVoice Islom (Uzbekistan)</div>
+					<a href="https://github.com/RHVoice/islom-uzb/releases/download/4.1.1/RHVoice-voice-Uzbek-Islom-v4.1.1010.24-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/uz.png" >
+					<div class="voice-name">RHVoice Sevinch (Uzbekistan)</div>
+					<a href="https://github.com/RHVoice/Sevinch-uzb/releases/download/4.5/RHVoice-voice-Uzbek-Sevinch-v4.5.1010.24-setup.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/vn.png" >
+					<div class="voice-name">RHVoice Vi-Vu (Vietnamese)</div>
+					<a href="https://louderpages.org/dl/RHVoice-voice-Vietnamese-Vi-Vu-v4.8.1009.21-setup.exe" class="download-btn">Download</a>
+				</div>
+			</div>
+		</main>
+	</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

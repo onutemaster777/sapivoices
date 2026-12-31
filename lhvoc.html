@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - Lernout &amp; Hauspie Voices</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+		
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+		
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.vendor-header {
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+		.vendor-header h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+		}
+
+		.voice-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.voice-card {
+			background-color: #ffffff;
+			border-radius: 12px;
+			border: 1px solid #e2e8f0;
+			padding: 1.5rem;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+			text-align: center;
+			transition: transform 0.2s, box-shadow 0.2s;
+		}
+
+		.voice-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.voice-name {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: #1e293b;
+			margin: 1.5rem 0;
+		}
+
+		.download-btn {
+			display: inline-block;
+			width: 100%;
+			padding: 0.75rem 1rem;
+			background: linear-gradient(to bottom, #f8fafc, #cbd5e1);
+			border: 1px solid #94a3b8;
+			border-radius: 6px;
+			color: #1e293b;
+			font-size: 0.95rem;
+			font-weight: bold;
+			text-decoration: none;
+			text-align: center;
+			transition: background 0.2s, border-color 0.5s;
+		}
+
+		.download-btn:hover {
+			background: linear-gradient(to bottom, #f1f5f9, #94a3b8);
+			border-color: #64748b;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+		
+		.voiceThumb {
+			width: 128px;
+			height: 96px;
+		}
+		
+		.voiceThumbTool {
+			width: 128px;
+			height: 128px;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+
+		<main>
+			<div class="vendor-header">
+				<img src="assets/vendor/lh.png" width="250px">
+				<h1>Lernout &amp; Hauspie Voices</h1>
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Required software</h2>
+			<p>SAPI4 API is required for most voices to function, it enables the older SAPI architecture that went missing in older Windows versions. If you are installing this on Windows 11, the runtime might work for you or not, since we have not tested it yet.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/wrench.png">
+					<div class="voice-name">SAPI4 runtime/API</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Tools/spchapi.exe" class="download-btn">Download</a>
+				</div>
+				
+			</div>
+			
+			<div class="vendor-header">
+			<h2>Voices</h2>
+			<p>Voices that came from the Microsoft website and other distributions until the L&amp;H company went bankrupt.</p>
+			</div>
+
+			<div class="voice-grid">
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">L&amp;H TruVoice American English (Peter, Sidney, Eddie, Douglas, Biff, Amos, Melvin, Alex, Wanda, Julia)</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/tv_enua.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Mary, Mike and Sam (+ reverb effects, whisper and robotic voices)</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/msttsl.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Sam</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/msttss22l.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/us.png" >
+					<div class="voice-name">Brutus and Freddy</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/msttsv.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumbTool" src="assets/cardboard.png" >
+					<div class="voice-name">L&amp;H Michael/Michelle/Naoko/Kenji SAPI5 port</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/l%26h%20sapi5.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/nl.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Dutch Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsdun.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/gb.png" >
+					<div class="voice-name">L&amp;H TTS 3000 United Kingdom Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttseng.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/fr.png" >
+					<div class="voice-name">L&amp;H TTS 3000 French Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsfrf.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/de.png" >
+					<div class="voice-name">L&amp;H TTS 3000 German Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsged.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/it.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Italian Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsiti.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/jp.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Japanese Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsjpj.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/kr.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Korean Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttskok.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/pt.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Portuguese Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsptb.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/ru.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Russian Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsrur.exe" class="download-btn">Download</a>
+				</div>
+				
+				<div class="voice-card">
+					<img class="voiceThumb" src="assets/flags/es.png" >
+					<div class="voice-name">L&amp;H TTS 3000 Spanish Voices</div>
+					<a href="https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsspe.exe" class="download-btn">Download</a>
+				</div>
+			</div>
+		</main>
+	</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>

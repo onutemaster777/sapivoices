@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:title" content="SapiVoices">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="favicon.png">
+	
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="favicon.png">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SapiVoices - Offline Voices For Your PC!</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			background: #f4f6f9;
+			color: #333;
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		header {
+			background: #1e293b;
+			color: #ffffff;
+			padding: 1rem 2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 4px solid #ffcc00;
+		}
+
+		.logo {
+			font-size: 1.5rem;
+			font-weight: bold;
+			letter-spacing: 1px;
+			color: #ffffff;
+			text-decoration: none;
+		}
+
+		.logo span {
+			color: #ffcc00;
+		}
+
+		.container {
+			display: flex;
+			flex: 1;
+		}
+
+		aside {
+			width: 260px;
+			background: #ffffff;
+			border-right: 1px solid #e2e8f0;
+			padding: 1.5rem;
+		}
+
+		aside h2 {
+			font-size: 1.1rem;
+			color: #1e293b;
+			margin-bottom: 1rem;
+			padding-bottom: 0.5rem;
+			border-bottom: 2px solid #f1f5f9;
+		}
+
+		.voiceCategory {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.voiceCategory a {
+			color: #695a47;
+			text-decoration: none;
+			padding: 0.5rem 0.75rem;
+			border-radius: 4px;
+			display: block;
+			transition: background 0.2s, color 0.2s;
+		}
+
+		.voiceCategory a:hover {
+			background: #fff7ef;
+			color: #eb9225;
+		}
+
+		main {
+			flex: 1;
+			padding: 2.5rem;
+			background: #f8fafc;
+		}
+
+		.card {
+			background: #ffffff;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			padding: 2rem;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+			max-width: 800px;
+		}
+
+		.card h1 {
+			color: #1e293b;
+			font-size: 1.8rem;
+			margin-bottom: 1rem;
+		}
+
+		.card p {
+			line-height: 1.6;
+			color: #475569;
+			margin-bottom: 1rem;
+		}
+
+		footer {
+			background: #1e293b;
+			color: #cbd5e1;
+			text-align: center;
+			padding: 1.5rem 2rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		footer p {
+			font-size: 0.85rem;
+			color: #94a3b8;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+			aside {
+				width: 100%;
+				border-right: none;
+				border-bottom: 1px solid #e2e8f0;
+			}
+			header {
+				flex-direction: column;
+				gap: 1rem;
+			}
+		}
+		
+		.contactLink {
+			color: #ffaa00;
+			text-decoration: none;
+		}
+		
+		.contactLink:hover {
+			color: #ff77ff;
+			text-decoration: underline;
+		}
+		
+		.contactLink:active {
+			color: #ff0000;
+			text-decoration: underline;
+		}
+	</style>
+</head>
+<body>
+<header>
+	<a href="index.html" class="logo"><img src="assets/logo.png" width="150px"></a>
+</header>
+<div class="container">
+	<aside>
+		<h2>Voice categories</h2>
+		<ul class="voiceCategory">
+			<li><a href="acapelavoc.html">Acapela Group</a></li>
+			<li><a href="cepstralvoc.html">Cepstral</a></li>
+			<li><a href="ivonavoc.html">IVONA</a></li>
+			<li><a href="lhvoc.html">Lernout &amp; Hauspie</a></li>
+			<li><a href="azurevoc.html">Microsoft Azure</a></li>
+			<li><a href="spchplatvoc.html">Microsoft Speech Platform</a></li>
+			<li><a href="neospvoc.html">NeoSpeech</a></li>
+			<li><a href="rhvoc.html">RHVoice</a></li>
+			<li><a href="android.html">Voices for Android</a></li>
+			<li><a href="changelog.html">What's New</a></li>
+			<li><a href="tts.html">TTS Demo</a></li>
+		</ul>
+	</aside>
+	<main>
+		<div class="card">
+			<center><img src="assets/logo.png" width="250px"></center>
+			<h1>What is this?</h1>
+			<p>Welcome to the SapiVoices website. Here you can download the voices and install them directly on your computer, or your Android device, located at the left side of the screen. Pick a voice vendor, find a favorite voice that you wish to download and install it if needed. Apply community patches to get the voices running if the activation servers are permanently shut down.</p>
+			<p>All downloadable voices on this website are legitimate and hosted separately for faster access. We do not put the fake installers that actually have malware.</p>
+			<p>Installing these voices will require a software that lets you type anything to read aloud, such as Balabolka or TextAloud, which we do not provide. Please download the voice reading software from various distributions yourself.</p>
+			<h1>What happened to the legacy version?</h1>
+			<p>The legacy version of this website was unlikely used since the website's release, as much people visited the link often instead of the main page to download very good stuff. Unfortunately for this, you can no longer generate voices here and it is now used as a list of downloadable voices on a modern interface, the site you are visiting right now.</p>
+			<h1>Where's the official website?</h1>
+			<p>The website you are visiting is directly from GitHub Pages, which was maintained by GitHub themselves. We do not need to pay for the server to keep it running, GitHub handles it. However, if you are looking for the official website, it was permanently shut down and now we have to force people to use a secure protocol to keep the site stable. We cannot keep the official website up all the time because of server hardware degradation (i.e., server aging), network problems and we have to optimize electricity costs from our home when hosting this site. Every single voice category you choose will use secure, external links instead of our links.</p>
+			<h1>Are there more vendors?</h1>
+			<p>Some voice vendors are difficult to install, like Cereproc, Loquendo, Nuance and other voices, they are excluded from the category list until we say so. We only focus on ones that we have in the legacy. You have to download them from the legacy list or the community list.</p>
+	</div>
+	</main>
+</div>
+<footer>
+	<p><a class="contactLink" href="mailto:danielkasggroup@gmail.com">ThePitayaArchive Ltd.</a> 2019-2026. All rights reserved.</p>
+</footer>
+</body>
+</html>
